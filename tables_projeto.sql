@@ -15,6 +15,7 @@ tipo_servico varchar (100) not null,
 valor decimal (6,2) not null,
 quantidade int,
 prazo_entrega int not null,
+data_pedido datetime not null
 );
 
 create table cadastramento_clientes(
@@ -36,3 +37,4 @@ observacao varchar (300) not null,
 FOREIGN KEY (id_cliente) REFERENCES cadastramento_clientes(id),
 FOREIGN KEY (id_servico) REFERENCES cadastramento_servico(id_servico)
 );
+
