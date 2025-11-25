@@ -21,7 +21,7 @@ data_pedido datetime not null
 create table cadastramento_clientes(
 id int primary key identity (1,1),
 nome varchar (64) not null,
-empresa varchar (64) not null, 
+empresa varchar (64),
 cpf_cnpj char (22) not null,
 tel varchar (20) not null,
 email varchar (64) not null
@@ -29,12 +29,14 @@ email varchar (64) not null
 
 create table cadastro_pedido(
 id_pedido int primary key identity (1,1),
-id_cliente int not null, 
-id_servico int not null,
-empresa varchar (64) not null,
-servico varchar (64) not null,
-observacao varchar (300) not null,
+id_cliente int,
+id_servico int,
+empresa varchar (64),
+servico varchar (64),
+observacao varchar (300),
 FOREIGN KEY (id_cliente) REFERENCES cadastramento_clientes(id),
 FOREIGN KEY (id_servico) REFERENCES cadastramento_servico(id_servico)
 );
+
+
 
